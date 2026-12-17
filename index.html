@@ -31,6 +31,8 @@
     model.scale.set(0.10);
 
     app.stage.addChild(model);
+    model.eventMode = 'none';
+    app.stage.eventMode = 'none';
 
     app.view.addEventListener('pointermove', (e) => {
       model.focus(e.clientX, e.clientY);
