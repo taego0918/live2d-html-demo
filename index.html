@@ -1,24 +1,60 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <title>Pixi v7 + Live2D Cubism 4</title>
-  <style>
-    body { margin: 0; background: #181b22; overflow: hidden; }
-  </style>
-  <script src="/live2dcubismcore.min.js"></script>
+    <meta charset="UTF-8" />
+    <title>Pixi v7 + Live2D Cubism 4</title>
+    <style>
+        body {
+            margin: 0;
+            background: #181b22;
+            overflow: hidden;
+        }
+        .controls {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            z-index: 10;
+        }
+        .controls button {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.85);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .controls button:hover {
+            background: #fff;
+        }
+    </style>
+    <script src="/live2dcubismcore.min.js"></script>
 </head>
 <body>
-  <script type="module">
+
+<div class="controls">
+    <button id="Idle">Idle</button>
+    <button id="Flick">Flick</button>
+    <button id="FlickDown">FlickDown</button>
+    <button id="FlickUp">FlickUp</button>
+    <button id="Tap">Tap</button>
+    <button id="Tap@Body">Tap@Body</button>
+    <button id="Flick@Body">Flick@Body</button>
+</div>
+
+<script type="module">
     import * as PIXI from 'pixi.js';
     import { Live2DModel } from 'pixi-live2d-display-advanced/cubism4';
 
     window.PIXI = PIXI;
 
     const app = new PIXI.Application({
-      resizeTo: window,
-      backgroundAlpha: 0,
-      antialias: true,
+        resizeTo: window,
+        backgroundAlpha: 0,
+        antialias: true,
     });
     document.body.appendChild(app.view);
 
@@ -35,8 +71,18 @@
     app.stage.eventMode = 'none';
 
     app.view.addEventListener('pointermove', (e) => {
-      model.focus(e.clientX, e.clientY);
+        model.focus(e.clientX, e.clientY);
     });
+
+    document.querySelectorAll('.controls button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const group = btn.id; // 例如 "Tap@Body"
+            // 呼叫該群組的動作（省略第二個參數會隨機播該群組的其中一支）
+            // 如果想強制打斷目前正在播的動作，可以傳入第 3 個參數 priority: 3 (FORCE)
+            model.motion(group, undefined, 3);
+        });
+    });
+    
   </script>
 </body>
 </html>
