@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Build & Vite cache
+dist/
+.vite/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store

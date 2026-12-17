@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pixi v7 + Live2D Cubism 4</title>
+  <style>
+    body { margin: 0; background: #181b22; overflow: hidden; }
+  </style>
+  <script src="/live2dcubismcore.min.js"></script>
+</head>
+<body>
+  <script type="module">
+    import * as PIXI from 'pixi.js';
+    import { Live2DModel } from 'pixi-live2d-display-advanced/cubism4';
+
+    window.PIXI = PIXI;
+
+    const app = new PIXI.Application({
+      resizeTo: window,
+      backgroundAlpha: 0,
+      antialias: true,
+    });
+    document.body.appendChild(app.view);
+
+    const model = await Live2DModel.from(
+      '/models/hiyori_pro/runtime/hiyori_pro_t11.model3.json'
+    );
+
+    model.anchor.set(0.5, 0.5);
+    model.position.set(app.screen.width / 2, app.screen.height / 2);
+    model.scale.set(0.10);
+
+    app.stage.addChild(model);
+
+    app.view.addEventListener('pointermove', (e) => {
+      model.focus(e.clientX, e.clientY);
+    });
+  </script>
+</body>
+</html>
